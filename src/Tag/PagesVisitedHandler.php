@@ -38,12 +38,15 @@ class PagesVisitedHandler implements ITagHandler {
 	 * @inheritDoc
 	 */
 	public function getRenderedContent( string $input, array $params, Parser $parser, PPFrame $frame ): string {
+		$parser->getOutput()->updateCacheExpiry( 0 );
+
 		$context = RequestContext::getMain();
-		if ( !$parser->getUserIdentity()->isRegistered() ) {
+		$user = $context->getUser();
+		if ( !$user->isRegistered() ) {
 			return $context->msg( 'bs-pagesvisited-label-anon-user' )->text();
 		}
 
-		$readerParams = new ReaderParams( $this->makeParams( $params, $parser->getUserIdentity() ) );
+		$readerParams = new ReaderParams( $this->makeParams( $params, $user ) );
 		$recordSet = ( new Store() )->getReader()->read( $readerParams );
 		$maxTitleLength = $params['maxtitlelength'];
 
@@ -51,7 +54,7 @@ class PagesVisitedHandler implements ITagHandler {
 		if ( $recordSet->getTotal() > 0 ) {
 			foreach ( $recordSet->getRecords() as $record ) {
 				$title = $this->titleFactory->makeTitleSafe(
-					$record->get( Record::PAGE_NAMESPACE ),
+					(int)$record->get( Record::PAGE_NAMESPACE ),
 					$record->get( Record::PAGE_TITLE )
 				);
 
@@ -75,6 +78,8 @@ class PagesVisitedHandler implements ITagHandler {
 	}
 
 	/**
+	 * @param array $params
+	 * @param UserIdentity $userIdentity
 	 * @return array
 	 */
 	protected function makeParams( array $params, UserIdentity $userIdentity ) {
@@ -99,7 +104,7 @@ class PagesVisitedHandler implements ITagHandler {
 				Filter::KEY_TYPE => FieldType::LISTVALUE
 			];
 		}
-		if ( $params['order'] === 'pagename' ) {
+		if ( ( $params['order'] ?? null ) === 'pagename' ) {
 			$paramsForQuery[ReaderParams::PARAM_SORT][] = [
 				'property' => Record::PAGE_TITLE,
 				'direction' => Sort::ASCENDING,

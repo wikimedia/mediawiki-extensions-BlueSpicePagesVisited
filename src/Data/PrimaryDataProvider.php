@@ -7,6 +7,13 @@ use BlueSpice\WhoIsOnline\Data\Record;
 class PrimaryDataProvider extends \BlueSpice\WhoIsOnline\Data\PrimaryDataProvider {
 
 	/**
+	 * @return string[]
+	 */
+	protected function getFields() {
+		return $this->makeGroupedFields( [ Record::PAGE_ID, Record::PAGE_NAMESPACE, Record::PAGE_TITLE ] );
+	}
+
+	/**
 	 * @return array
 	 */
 	protected function getDefaultOptions() {

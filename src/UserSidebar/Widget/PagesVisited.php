@@ -6,6 +6,7 @@ use BlueSpice\PagesVisited\Data\Store;
 use BlueSpice\UserSidebar\Widget;
 use BlueSpice\WhoIsOnline\Data\Record;
 use BsStringHelper;
+use MediaWiki\MediaWikiServices;
 use MediaWiki\Message\Message;
 use MediaWiki\Title\Title;
 use MWStake\MediaWiki\Component\DataStore\FieldType;
@@ -80,6 +81,12 @@ class PagesVisited extends Widget {
 	 * @return array
 	 */
 	protected function makeReaderParams() {
+		$services = MediaWikiServices::getInstance();
+		// Users without an actor cannot have visited pages; -1 never matches
+		$actorId = $services->getActorNormalization()->findActorId(
+			$this->context->getUser(),
+			$services->getConnectionProvider()->getReplicaDatabase()
+		) ?? -1;
 		$params = [
 			ReaderParams::PARAM_LIMIT => 7,
 			ReaderParams::PARAM_FILTER => [],
@@ -89,8 +96,8 @@ class PagesVisited extends Widget {
 				Filter::KEY_VALUE => 'view',
 				Filter::KEY_TYPE => FieldType::STRING
 			], [ Filter::KEY_COMPARISON => Numeric::COMPARISON_EQUALS,
-				Filter::KEY_PROPERTY => Record::USER_ID,
-				Filter::KEY_VALUE => (int)$this->context->getUser()->getId(),
+				Filter::KEY_PROPERTY => Record::ACTOR,
+				Filter::KEY_VALUE => $actorId,
 				Filter::KEY_TYPE => 'numeric'
 			] ]
 		];

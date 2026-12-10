@@ -56,7 +56,8 @@ class PagesVisited extends GenericTag {
 	 */
 	public function getHandler( MediaWikiServices $services ): ITagHandler {
 		return new PagesVisitedHandler( $services->getTitleFactory(),
-		$services->getLinkRenderer() );
+		$services->getLinkRenderer(), $services->getActorNormalization(),
+		$services->getConnectionProvider() );
 	}
 
 	/**

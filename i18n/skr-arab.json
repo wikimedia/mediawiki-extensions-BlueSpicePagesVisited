@@ -1,9 +1,32 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
+	"bs-pagesvisited-desc": "آخری ݙٹھے صفحیاں دی ذاتی لسٹ ݙیندی ہے",
+	"prefs-pagesvisited": "ویکھے ڳئے صفحے",
+	"bs-pagesvisited-widget-title": "ݙٹھے ڳئے صفحے",
+	"bs-pagesvisited-error-nsnotvalid": "ݙتا ڳیا {{PLURAL:$1|ناں تھاں}} <code>$2</code> درست کائنی۔",
+	"bs-pagesvisited-pref-widgetlimit": "اندراجاں دی حد:",
+	"bs-pagesvisited-pref-widgetns": "ناں تھاں:",
+	"bs-pagesvisited-pref-widgetsortodr": "ترتیب نال:",
+	"bs-pagesvisited-pref-sort-time": "ویلا",
+	"bs-pagesvisited-pref-sort-pagename": "عنوان",
+	"bs-pagesvisited-tag-pagesvisited-desc": "حال وچ ݙٹھے ڳئے صفحیاں دی لسٹ ݙکھیندی ہے۔ ایہ لسٹ پیرامیٹراں نال محدود تھی سڳدی ہے۔",
+	"bs-pagesvisited-ve-pagesvisited-title": "ݙٹھے ڳئے صفحے",
+	"bs-pagesvisited-ve-pagesvisited-attr-count-help": "لسٹ وچ ݙکھائے ڳئے صفحیاں دی ڳݨتری لاؤ",
+	"bs-pagesvisited-ve-pagesvisited-attr-maxtitlelength-help": "عنوان کٹݨ توں پہلے اکھراں دی ودھ توں ودھ ڳݨتری لاؤ",
+	"bs-pagesvisited-ve-pagesvisited-attr-order-help": "صفحے ݙکھاوݨ دی ترتیب لاؤ",
+	"bs-pagesvisited-ve-pagesvisited-attr-namespaces-help": "صرف ایں ناں تھاں توں صفحے ݙیکھو",
+	"bs-pagesvisited-tag-pagesvisited-attr-order-option-time": "ویلا",
+	"bs-pagesvisited-tag-pagesvisited-attr-order-option-pagename": "صفحے دا ناں",
 	"bs-pagesvisited-droplet-name": "ݙٹھے ہوئے ورقے",
-	"bs-pagesvisited-ve-pagesvisited-attr-orderby-label": "چھانٹی بمطابق"
+	"bs-pagesvisited-droplet-description": "ݙٹھے ڳئے صفحیاں دی لسٹ",
+	"bs-pagesvisited-label-anon-user": "اپݨے ݙٹھے صفحے ݙیکھݨ کیتے، مہربانی کر تے اپݨے کھاتے وچ لاگ ان کرو",
+	"bs-pagesvisited-ve-pagesvisited-attr-number-label": "ݙکھائے ڳئے نتیجیاں دی ڳݨتری",
+	"bs-pagesvisited-ve-pagesvisited-attr-maxlength-label": "صفحے عنواناں دی ودھ توں ودھ لمبائی",
+	"bs-pagesvisited-ve-pagesvisited-attr-orderby-label": "چھانٹی بمطابق",
+	"bs-pagesvisited-ve-pagesvisited-attr-filter-namespaces-label": "ناں تھاں نال فلٹر کرو"
 }

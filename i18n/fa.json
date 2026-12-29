@@ -3,7 +3,8 @@
 		"authors": [
 			"Alirezaaa",
 			"Beginneruser",
-			"Jeeputer"
+			"Jeeputer",
+			"LProfo"
 		]
 	},
 	"bs-pagesvisited-desc": "یک فهرست شخصی از آخرین صفحات بازدیدشده فراهم می‌کند",
@@ -18,5 +19,6 @@
 	"bs-pagesvisited-tag-pagesvisited-desc": "فهرستی از صفحاتی که اخیراً بازدید کردید را نشان می‌دهد. این فهرست می‌تواند با استفاده از پارامترها محدود شود.",
 	"bs-pagesvisited-ve-pagesvisited-title": "صفحه‌های بازدیدشده",
 	"bs-pagesvisited-tag-pagesvisited-attr-order-option-time": "زمان",
-	"bs-pagesvisited-tag-pagesvisited-attr-order-option-pagename": "نام صفحه"
+	"bs-pagesvisited-tag-pagesvisited-attr-order-option-pagename": "نام صفحه",
+	"bs-pagesvisited-ve-pagesvisited-attr-maxlength-label": "بیشینهٔ طول عنوان صفحه‌ها"
 }
